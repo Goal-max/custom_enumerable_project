@@ -28,4 +28,16 @@ class Array
       yield(element)
     end
   end
+
+  def my_any?
+    self.any? do |element|
+      yield(element)
+    end
+  end
+
+  def my_none?
+    self.none? do |element|
+      yield(element)
+    end
+  end
 end
