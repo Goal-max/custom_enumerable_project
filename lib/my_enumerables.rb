@@ -7,6 +7,21 @@ module Enumerable
       yield(element)
     end
   end
+
+  def my_map
+    return to_enum(:my_map) unless block_given?
+
+    self.map do |element|
+      yield(element)
+    end
+  end
+
+  def my_inject(initial = 0)
+    self.inject(initial) do |element|
+      yield(initial, element)
+    end
+    end
+  end
 end
 
 # You will first have to define my_each
