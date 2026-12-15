@@ -1,7 +1,5 @@
 module Enumerable
   # Your code goes here
-  def my_each
-  end
 end
 
 # You will first have to define my_each
@@ -11,6 +9,9 @@ end
 class Array
   # Define my_each here
   def my_each
-    self
+    return to_enum(:my_each) unless block_given?
+    self.each do |element|
+      yield(element)
+    end
   end
 end
