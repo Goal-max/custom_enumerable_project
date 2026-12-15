@@ -22,4 +22,10 @@ class Array
       yield(element)
     end
   end
+
+  def my_all?
+    self.all? do |element|
+      yield(element)
+    end
+  end
 end
