@@ -1,5 +1,12 @@
 module Enumerable
   # Your code goes here
+  def my_count
+    return self.count unless block_given?
+
+    self.count do |element|
+      yield(element)
+    end
+  end
 end
 
 # You will first have to define my_each
