@@ -17,10 +17,11 @@ module Enumerable
   end
 
   def my_inject(initial = 0)
-    self.inject(initial) do |element|
-      yield(initial, element)
+    accumulator = initial
+    self.each do |element|
+      accumulator = yield(accumulator, element)
     end
-    end
+    accumulator
   end
 end
 
