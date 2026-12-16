@@ -3,8 +3,38 @@ module Enumerable
   def my_each_with_index
     return to_enum(:my_each_with_index) unless block_given?
 
-    self.each_with_index do |element, index|
-      yield(element, index)
+    if self.class == Array
+      self.each_with_index do |element, index|
+        yield(element, index)
+      end
+    else if self.class == Hash
+
+    end
+  end
+
+  def my_select
+    return to_enum(:my_select) unless block_given?
+
+    self.select do |element|
+      yield(element)
+    end
+  end
+
+  def my_all?
+    self.all? do |element|
+      yield(element)
+    end
+  end
+
+  def my_any?
+    self.any? do |element|
+      yield(element)
+    end
+  end
+
+  def my_none?
+    self.none? do |element|
+      yield(element)
     end
   end
 
@@ -42,32 +72,6 @@ class Array
   def my_each
     return to_enum(:my_each) unless block_given?
     self.each do |element|
-      yield(element)
-    end
-  end
-
-  def my_select
-    return to_enum(:my_select) unless block_given?
-
-    self.select do |element|
-      yield(element)
-    end
-  end
-
-  def my_all?
-    self.all? do |element|
-      yield(element)
-    end
-  end
-
-  def my_any?
-    self.any? do |element|
-      yield(element)
-    end
-  end
-
-  def my_none?
-    self.none? do |element|
       yield(element)
     end
   end
