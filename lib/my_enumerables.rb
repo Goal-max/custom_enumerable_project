@@ -1,5 +1,13 @@
 module Enumerable
   # Your code goes here
+  def my_each_with_index
+    return to_enum(:my_each_with_index) unless block_given?
+
+    self.each_with_index do |element, index|
+      yield(element, index)
+    end
+  end
+
   def my_count
     return self.count unless block_given?
 
