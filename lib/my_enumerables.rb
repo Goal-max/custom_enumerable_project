@@ -8,7 +8,9 @@ module Enumerable
         yield(element, index)
       end
     else if self.class == Hash
-
+      self.each_with_index do |key, index|
+        yield(key, index)
+      end
     end
   end
 
