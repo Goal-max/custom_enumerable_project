@@ -7,7 +7,7 @@ module Enumerable
       self.each_with_index do |element, index|
         yield(element, index)
       end
-    else if self.class == Hash
+    elsif self.class == Hash
       self.each_with_index do |key, index|
         yield(key, index)
       end
@@ -44,6 +44,7 @@ module Enumerable
     return self.count unless block_given?
 
     self.count do |element|
+    :qa
       yield(element)
     end
   end
