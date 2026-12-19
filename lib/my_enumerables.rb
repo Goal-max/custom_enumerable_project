@@ -131,3 +131,13 @@ class Array
     end
   end
 end
+
+class Hash
+  def my_each
+    return to_enum(:my_each) unless block_given?
+
+    self.each do |k, v|
+      yield(k, v)
+    end
+  end
+end

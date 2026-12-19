@@ -49,3 +49,7 @@ hash.my_inject([0]) do |accumulator, k, v|
   accumulator.push(k, v)
 end
 
+print(:my_each)
+hash.my_each do |k, v|
+  p "#{k} and #{v}"
+end
